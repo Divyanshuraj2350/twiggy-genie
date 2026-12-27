@@ -28,7 +28,8 @@ coverage/
 *.tsbuildinfo
 frontend/raw-assets/
 # Unverified food photography kept locally until reuse licenses are confirmed
-frontend/public/images/optimized/
+frontend/public/images/optimized/*
+!frontend/public/images/optimized/*.svg
 
 # Operating system
 .DS_Store
@@ -41,7 +42,3 @@ data/dataset.zip
 
 # Evaluation run artifacts (keep raw/temp runs out of git)
 evals/runs/
-
-# Competition dataset (download separately; not redistributed)
-data/twiggy_genie_v1/
-data/*.zip

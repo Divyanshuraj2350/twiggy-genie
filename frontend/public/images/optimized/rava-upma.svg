@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" role="img">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FEFCE8"/>
+      <stop offset="100%" stop-color="#FDE68A"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="46%" r="45%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="sh" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#431407" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <rect width="640" height="400" fill="url(#bg)"/>
+  <circle cx="320" cy="200" r="240" fill="url(#glow)"/>
+  <circle cx="70" cy="350" r="90" fill="#CA8A04" opacity="0.08"/>
+  <circle cx="585" cy="55" r="75" fill="#CA8A04" opacity="0.09"/>
+  <g filter="url(#sh)">
+    <ellipse cx="320" cy="208" rx="168" ry="132" fill="#FFFFFF"/>
+    <ellipse cx="320" cy="208" rx="146" ry="112" fill="none" stroke="#CA8A04" stroke-opacity="0.16" stroke-width="2"/>
+    <ellipse cx="320" cy="208" rx="98" ry="72" fill="#FDE68A"/>
+    <ellipse cx="331.7" cy="206.0" rx="8" ry="3.2" fill="#F59E0B" transform="rotate(0 331.7 206.0)"/>
+    <ellipse cx="305.1" cy="214.2" rx="8" ry="3.2" fill="#FEF3C7" transform="rotate(37 305.1 214.2)"/>
+    <ellipse cx="322.3" cy="190.4" rx="8" ry="3.2" fill="#FEF3C7" transform="rotate(74 322.3 190.4)"/>
+    <ellipse cx="338.8" cy="220.7" rx="8" ry="3.2" fill="#F59E0B" transform="rotate(111 338.8 220.7)"/>
+    <ellipse cx="285.5" cy="202.3" rx="8" ry="3.2" fill="#FEF3C7" transform="rotate(148 285.5 202.3)"/>
+    <ellipse cx="352.6" cy="193.5" rx="8" ry="3.2" fill="#FEF3C7" transform="rotate(5 352.6 193.5)"/>
+    <ellipse cx="309.1" cy="230.4" rx="8" ry="3.2" fill="#F59E0B" transform="rotate(42 309.1 230.4)"/>
+    <ellipse cx="299.2" cy="181.9" rx="8" ry="3.2" fill="#FEF3C7" transform="rotate(79 299.2 181.9)"/>
+    <ellipse cx="365.2" cy="215.9" rx="8" ry="3.2" fill="#FEF3C7" transform="rotate(116 365.2 215.9)"/>
+    <ellipse cx="273.0" cy="217.6" rx="8" ry="3.2" fill="#F59E0B" transform="rotate(153 273.0 217.6)"/>
+    <ellipse cx="342.7" cy="176.9" rx="8" ry="3.2" fill="#FEF3C7" transform="rotate(10 342.7 176.9)"/>
+    <ellipse cx="336.7" cy="238.0" rx="8" ry="3.2" fill="#FEF3C7" transform="rotate(47 336.7 238.0)"/>
+    <ellipse cx="269.5" cy="188.5" rx="8" ry="3.2" fill="#F59E0B" transform="rotate(84 269.5 188.5)"/>
+    <ellipse cx="379.2" cy="198.2" rx="8" ry="3.2" fill="#FEF3C7" transform="rotate(121 379.2 198.2)"/>
+    <ellipse cx="283.9" cy="236.8" rx="8" ry="3.2" fill="#FEF3C7" transform="rotate(158 283.9 236.8)"/>
+    <ellipse cx="311.6" cy="167.3" rx="8" ry="3.2" fill="#F59E0B" transform="rotate(15 311.6 167.3)"/>
+    <ellipse cx="371.2" cy="231.9" rx="8" ry="3.2" fill="#FEF3C7" transform="rotate(52 371.2 231.9)"/>
+    <ellipse cx="251.0" cy="207.7" rx="8" ry="3.2" fill="#FEF3C7" transform="rotate(89 251.0 207.7)"/>
+    <circle cx="300" cy="192" r="6" fill="#16A34A"/><circle cx="344" cy="218" r="7" fill="#EA580C"/>
+    <circle cx="332" cy="184" r="5" fill="#92400E"/>
+  </g>
+  <rect x="24" y="24" rx="14" width="98" height="28" fill="#1C1917" opacity="0.62"/><text x="37" y="42" fill="#FFF7ED" font-family="system-ui,-apple-system,sans-serif" font-size="12" font-weight="600">Rava Upma</text>
+</svg>

@@ -45,7 +45,7 @@ export const FoodImage: React.FC<FoodImageProps> = ({
       />
       {!thumbnail && (
         <span className="pointer-events-none absolute bottom-1.5 right-1.5 rounded bg-black/55 px-1.5 py-0.5 text-[9px] font-medium text-white">
-          Representative photo
+          Dish illustration
         </span>
       )}
     </div>

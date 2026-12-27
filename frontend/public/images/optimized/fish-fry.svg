@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" role="img">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FEF2F2"/>
+      <stop offset="100%" stop-color="#FDE68A"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="46%" r="45%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="sh" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#431407" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <rect width="640" height="400" fill="url(#bg)"/>
+  <circle cx="320" cy="200" r="240" fill="url(#glow)"/>
+  <circle cx="70" cy="350" r="90" fill="#B45309" opacity="0.08"/>
+  <circle cx="585" cy="55" r="75" fill="#B45309" opacity="0.09"/>
+  <g filter="url(#sh)">
+    <ellipse cx="320" cy="208" rx="168" ry="132" fill="#FFF7ED"/>
+    <ellipse cx="320" cy="208" rx="146" ry="112" fill="none" stroke="#B45309" stroke-opacity="0.16" stroke-width="2"/>
+    <ellipse cx="316" cy="206" rx="88" ry="44" fill="#B45309"/>
+    <polygon points="390,206 436,174 436,238" fill="#9A3412"/>
+    <circle cx="262" cy="198" r="6" fill="#FEF3C7"/>
+    <path d="M294 176 L306 234 M322 172 L334 238 M350 176 L362 234" stroke="#7C2D12" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="236" cy="252" r="20" fill="#FEF08A" stroke="#CA8A04" stroke-width="3"/>
+  </g>
+  <rect x="24" y="24" rx="14" width="90" height="28" fill="#1C1917" opacity="0.62"/><text x="37" y="42" fill="#FFF7ED" font-family="system-ui,-apple-system,sans-serif" font-size="12" font-weight="600">Fish Fry</text>
+</svg>

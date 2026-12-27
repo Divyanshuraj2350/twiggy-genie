@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" role="img">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FEFCE8"/>
+      <stop offset="100%" stop-color="#DCFCE7"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="46%" r="45%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="sh" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#431407" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <rect width="640" height="400" fill="url(#bg)"/>
+  <circle cx="320" cy="200" r="240" fill="url(#glow)"/>
+  <circle cx="70" cy="350" r="90" fill="#CA8A04" opacity="0.08"/>
+  <circle cx="585" cy="55" r="75" fill="#CA8A04" opacity="0.09"/>
+  <g filter="url(#sh)">
+    <ellipse cx="320" cy="208" rx="168" ry="132" fill="#FFFBEB"/>
+    <ellipse cx="320" cy="208" rx="146" ry="112" fill="none" stroke="#CA8A04" stroke-opacity="0.16" stroke-width="2"/>
+    <ellipse cx="320" cy="208" rx="100" ry="76" fill="#B45309"/>
+    <ellipse cx="320" cy="206" rx="90" ry="66" fill="#FACC15"/>
+    <ellipse cx="331.0" cy="206.0" rx="8" ry="3.2" fill="#F59E0B" transform="rotate(0 331.0 206.0)"/>
+    <ellipse cx="306.0" cy="214.3" rx="8" ry="3.2" fill="#FEF3C7" transform="rotate(37 306.0 214.3)"/>
+    <ellipse cx="322.1" cy="190.2" rx="8" ry="3.2" fill="#FEF3C7" transform="rotate(74 322.1 190.2)"/>
+    <ellipse cx="337.6" cy="220.8" rx="8" ry="3.2" fill="#F59E0B" transform="rotate(111 337.6 220.8)"/>
+    <ellipse cx="287.6" cy="202.3" rx="8" ry="3.2" fill="#FEF3C7" transform="rotate(148 287.6 202.3)"/>
+    <ellipse cx="350.7" cy="193.4" rx="8" ry="3.2" fill="#FEF3C7" transform="rotate(5 350.7 193.4)"/>
+    <ellipse cx="309.7" cy="230.6" rx="8" ry="3.2" fill="#F59E0B" transform="rotate(42 309.7 230.6)"/>
+    <ellipse cx="300.4" cy="181.7" rx="8" ry="3.2" fill="#FEF3C7" transform="rotate(79 300.4 181.7)"/>
+    <ellipse cx="362.4" cy="216.0" rx="8" ry="3.2" fill="#FEF3C7" transform="rotate(116 362.4 216.0)"/>
+    <ellipse cx="275.8" cy="217.8" rx="8" ry="3.2" fill="#F59E0B" transform="rotate(153 275.8 217.8)"/>
+    <ellipse cx="341.3" cy="176.7" rx="8" ry="3.2" fill="#FEF3C7" transform="rotate(10 341.3 176.7)"/>
+    <ellipse cx="335.7" cy="238.4" rx="8" ry="3.2" fill="#FEF3C7" transform="rotate(47 335.7 238.4)"/>
+    <ellipse cx="272.6" cy="188.3" rx="8" ry="3.2" fill="#F59E0B" transform="rotate(84 272.6 188.3)"/>
+    <ellipse cx="375.6" cy="198.1" rx="8" ry="3.2" fill="#FEF3C7" transform="rotate(121 375.6 198.1)"/>
+    <ellipse cx="286.1" cy="237.2" rx="8" ry="3.2" fill="#FEF3C7" transform="rotate(158 286.1 237.2)"/>
+    <ellipse cx="312.2" cy="167.0" rx="8" ry="3.2" fill="#F59E0B" transform="rotate(15 312.2 167.0)"/>
+    <circle cx="318" cy="202" r="9" fill="#FEF9C3"/><circle cx="344" cy="218" r="6" fill="#16A34A"/>
+  </g>
+  <rect x="24" y="24" rx="14" width="138" height="28" fill="#1C1917" opacity="0.62"/><text x="37" y="42" fill="#FFF7ED" font-family="system-ui,-apple-system,sans-serif" font-size="12" font-weight="600">Millet Khichdi</text>
+</svg>

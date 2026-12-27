@@ -6,10 +6,18 @@ import { useAuth } from '../context/AuthContext';
 import { ALLERGENS, ALLERGEN_DISCLAIMER, CITIES, DIETS } from '../lib/constants';
 import type { CanonicalAllergen, Diet } from '../types/api';
 
+const HERO_IMAGES = [
+  '/images/optimized/dosa.svg',
+  '/images/optimized/veg-biryani.svg',
+  '/images/optimized/paneer-curry.svg',
+  '/images/optimized/veg-thali.svg',
+] as const;
+
 export const AuthPage: React.FC = () => {
   const { login, signup } = useAuth();
   const navigate = useNavigate();
 
+  const [failedHero, setFailedHero] = useState<Record<string, boolean>>({});
   const [mode, setMode] = useState<'login' | 'signup'>('login');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -62,11 +70,22 @@ export const AuthPage: React.FC = () => {
     <div className="flex min-h-screen bg-[#F7F7F5]">
       {/* Desktop Left Branded Panel */}
       <section className="relative hidden w-[48%] flex-col justify-between overflow-hidden bg-neutral-900 p-10 text-white lg:flex">
-        <div className="absolute inset-0 grid grid-cols-2 grid-rows-2 opacity-35" aria-hidden="true">
-          <img src="/images/optimized/dosa.webp" alt="" className="h-full w-full object-cover" />
-          <img src="/images/optimized/veg-biryani.webp" alt="" className="h-full w-full object-cover" />
-          <img src="/images/optimized/paneer-curry.webp" alt="" className="h-full w-full object-cover" />
-          <img src="/images/optimized/veg-thali.webp" alt="" className="h-full w-full object-cover" />
+        <div className="absolute inset-0 grid grid-cols-2 grid-rows-2 opacity-60" aria-hidden="true">
+          {HERO_IMAGES.map((src) =>
+            failedHero[src] ? (
+              <div key={src} className="h-full w-full bg-gradient-to-br from-orange-950/70 to-neutral-900" />
+            ) : (
+              <img
+                key={src}
+                src={src}
+                alt=""
+                loading="eager"
+                decoding="async"
+                onError={() => setFailedHero((prev) => ({ ...prev, [src]: true }))}
+                className="h-full w-full object-cover"
+              />
+            ),
+          )}
         </div>
         <div className="absolute inset-0 bg-neutral-950/65" aria-hidden="true" />
 
@@ -126,7 +145,7 @@ export const AuthPage: React.FC = () => {
         </div>
 
         <p className="relative z-10 text-[11px] text-neutral-400">
-          Representative food photography shown for illustration. {ALLERGEN_DISCLAIMER}
+          Original dish illustrations shown for visual context. {ALLERGEN_DISCLAIMER}
         </p>
       </section>
 

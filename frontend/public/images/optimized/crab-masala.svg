@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" role="img">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FEF2F2"/>
+      <stop offset="100%" stop-color="#FDBA74"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="46%" r="45%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="sh" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#431407" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <rect width="640" height="400" fill="url(#bg)"/>
+  <circle cx="320" cy="200" r="240" fill="url(#glow)"/>
+  <circle cx="70" cy="350" r="90" fill="#B91C1C" opacity="0.08"/>
+  <circle cx="585" cy="55" r="75" fill="#B91C1C" opacity="0.09"/>
+  <g filter="url(#sh)">
+    <ellipse cx="320" cy="208" rx="168" ry="132" fill="#FFFBEB"/>
+    <ellipse cx="320" cy="208" rx="146" ry="112" fill="none" stroke="#B91C1C" stroke-opacity="0.16" stroke-width="2"/>
+    <ellipse cx="320" cy="205" rx="108" ry="86" fill="#7F1D1D"/>
+    <ellipse cx="320" cy="202" rx="96" ry="74" fill="#B91C1C"/>
+    <path d="M250 185 Q320 148 386 190" fill="none" stroke="#FFFBEB" stroke-opacity="0.45" stroke-width="7" stroke-linecap="round"/>
+    <rect x="275" y="182" width="32" height="24" rx="8" fill="#FB923C" transform="rotate(-12 291 194)"/>
+    <rect x="318" y="172" width="34" height="24" rx="8" fill="#FB923C" transform="rotate(14 335 184)"/>
+    <rect x="334" y="206" width="32" height="22" rx="8" fill="#FB923C" transform="rotate(-8 350 217)"/>
+    <rect x="284" y="214" width="30" height="22" rx="8" fill="#FB923C" transform="rotate(9 299 225)"/>
+    <circle cx="292" cy="184" r="5" fill="#16A34A"/><circle cx="348" cy="218" r="6" fill="#16A34A"/><circle cx="318" cy="232" r="4" fill="#16A34A"/><circle cx="332" cy="176" r="4" fill="#16A34A"/>
+  </g>
+  <rect x="24" y="24" rx="14" width="114" height="28" fill="#1C1917" opacity="0.62"/><text x="37" y="42" fill="#FFF7ED" font-family="system-ui,-apple-system,sans-serif" font-size="12" font-weight="600">Crab Masala</text>
+</svg>
