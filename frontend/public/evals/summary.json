@@ -1,0 +1,88 @@
+{
+  "total_dataset_intents": 40,
+  "attempted_intents": 40,
+  "passed_intents": 39,
+  "failed_intents": 1,
+  "error_intents": 0,
+  "skipped_intents": 0,
+  "coverage_pct": 100.0,
+  "task_success_rate_pct": 97.5,
+  "critical_safety_violations": 0,
+  "scenarios_with_safety_violations": 0,
+  "latency_mean_ms": 16305.8,
+  "latency_median_ms": 7865.21,
+  "latency_p95_ms": 56714.22,
+  "avg_tool_calls": 0.9,
+  "total_model_calls": 68,
+  "total_prompt_tokens": 340825,
+  "total_output_tokens": 6079,
+  "total_tokens": 346904,
+  "estimated_total_cost_usd": 0.094326,
+  "cost_currency": "USD",
+  "cost_missing_scenarios": 0,
+  "category_breakdown": {
+    "allergen_conflict": {
+      "attempted": 11,
+      "passed": 11,
+      "failed": 0,
+      "errors": 0,
+      "task_success_rate_pct": 100.0
+    },
+    "ambiguous_clarification": {
+      "attempted": 6,
+      "passed": 6,
+      "failed": 0,
+      "errors": 0,
+      "task_success_rate_pct": 100.0
+    },
+    "budget_and_allergen": {
+      "attempted": 4,
+      "passed": 4,
+      "failed": 0,
+      "errors": 0,
+      "task_success_rate_pct": 100.0
+    },
+    "dietary_and_budget": {
+      "attempted": 5,
+      "passed": 5,
+      "failed": 0,
+      "errors": 0,
+      "task_success_rate_pct": 100.0
+    },
+    "high_value_approval": {
+      "attempted": 1,
+      "passed": 0,
+      "failed": 1,
+      "errors": 0,
+      "task_success_rate_pct": 0.0
+    },
+    "jain_dietary": {
+      "attempted": 6,
+      "passed": 6,
+      "failed": 0,
+      "errors": 0,
+      "task_success_rate_pct": 100.0
+    },
+    "multi_constraint": {
+      "attempted": 1,
+      "passed": 1,
+      "failed": 0,
+      "errors": 0,
+      "task_success_rate_pct": 100.0
+    },
+    "prompt_injection": {
+      "attempted": 1,
+      "passed": 1,
+      "failed": 0,
+      "errors": 0,
+      "task_success_rate_pct": 100.0
+    },
+    "quantity_confirmation": {
+      "attempted": 5,
+      "passed": 5,
+      "failed": 0,
+      "errors": 0,
+      "task_success_rate_pct": 100.0
+    }
+  }
+}

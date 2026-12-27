@@ -1,0 +1,7 @@
+
+# Preserve original competition CSV line endings
+data/twiggy_genie_v1/*.csv -text whitespace=cr-at-eol
+
+# Preserve evaluation CSV artifacts with CRLF line endings
+evals/published/*.csv -text whitespace=cr-at-eol
+frontend/public/evals/*.csv -text whitespace=cr-at-eol

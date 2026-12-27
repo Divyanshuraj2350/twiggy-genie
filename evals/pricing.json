@@ -1,0 +1,16 @@
+{
+  "currency": "USD",
+  "pricing_source": "Google Gemini API published standard paid-tier reference rates (verified via web search on 2026-12-27; estimated only — excludes free-tier credits or negotiated discounts; cache/audio rates not separately broken out).",
+  "effective_date": "2026-12-27",
+  "note": "Estimated API cost is distinct from actual billed cost. Official direct Google AI pricing page should be re-checked before publishing final billed estimates.",
+  "models": {
+    "gemini-3.1-flash-lite": {
+      "input_per_1m_tokens": 0.25,
+      "output_per_1m_tokens": 1.50
+    },
+    "gemini-3.5-flash": {
+      "input_per_1m_tokens": 1.50,
+      "output_per_1m_tokens": 9.00
+    }
+  }
+}

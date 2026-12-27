@@ -1,0 +1,47 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Frontend
+node_modules/
+dist/
+.next/
+coverage/
+*.tsbuildinfo
+frontend/raw-assets/
+# Unverified food photography kept locally until reuse licenses are confirmed
+frontend/public/images/optimized/
+
+# Operating system
+.DS_Store
+
+# Redundant dataset archive
+data/dataset.zip
+
+# Logs
+*.log
+
+# Evaluation run artifacts (keep raw/temp runs out of git)
+evals/runs/
+
+# Competition dataset (download separately; not redistributed)
+data/twiggy_genie_v1/
+data/*.zip
