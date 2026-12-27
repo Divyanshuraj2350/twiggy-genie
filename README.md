@@ -24,7 +24,7 @@ See [ARCHITECTURE.md](./ARCHITECTURE.md) (and `docs/ARCHITECTURE.md`) for full s
 
 The original competition dataset (`data/twiggy_genie_v1/`) is **excluded** from this public repository because redistribution rights are not explicitly granted in the dataset README.
 
-1. Download the official Twiggy Genie v1 dataset from the competition portal: `<OFFICIAL_INDIA_AI_OPEN_DATASET_URL>`.
+1. Download the official Twiggy Genie v1 dataset from the competition portal: `https://d2ufls9ug2ki79.cloudfront.net/uploaded/1797832421911-twiggy_genie_v1.zip`.
 2. Extract it to:
    ```text
    data/twiggy_genie_v1/
