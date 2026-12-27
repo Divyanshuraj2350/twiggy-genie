@@ -286,11 +286,21 @@ Implemented in `backend/app/genie/` using `google-genai==3.12.0` and the officia
 - **Backend CORS & Live Order Tracking (`GET /api/orders/{order_id}/stream`):**
   - `CORSMiddleware` configured via `FRONTEND_ORIGINS` (defaults to `http://127.0.0.1:5173,http://localhost:5173`).
   - `GET /api/orders/{order_id}/stream` checks authenticated order ownership up front (`401`/`404`), polls with short-lived sessions bound to the request's DB engine (`sessionmaker(bind=db.get_bind())`, `ORDER_STREAM_POLL_SECONDS=1.5`, no long-lived transactions or branch mismatch), emits `order_status` on initial load and status transitions (suppressing duplicates), and emits `done` + closes on terminal states (`DELIVERED`, `CANCELLED`).
-- **Representative food photography (Phase 6.1–6.2):** 30 optimized ~800px WebP files (`1.77 MB` total) in `frontend/public/images/optimized/` cover **`2,243 / 3,000` (`74.8%`)** of catalogue dishes via deterministic, diet-strict `src/lib/foodImages.ts`. All 37 original high-res JPGs (`97.15 MB`) are preserved outside `public/` in git-ignored `frontend/raw-assets/food/` (`frontend/dist` is `2.7M` with `0` raw JPGs). All image licenses are flagged **UNVERIFIED** in `frontend/public/images/ATTRIBUTION.md` for local dev only.
-- **Known limitations:** Interactive browser E2E walkthrough pending user manual test; 5 dev-only `npm audit` advisories (`vitest`/`@vitest/mocker`/`tinypool`, `jsdom`/`parse5`), **0 production vulnerabilities** (`npm audit --omit=dev`).
+- **Representative media & fallback chain (Phase 8.5–8.6):** 30 optimized ~800px WebP representative photographs (`1.77 MB` total) served locally from `frontend/public/images/optimized/*.webp`, paired with 30 original Twiggy Genie SVG secondary fallback illustrations (`72.9 KB` total, `*.svg`) and a neutral `<Utensils />` final fallback. Deterministic, diet-strict `src/lib/foodImages.ts` covers **`2,243 / 3,000` (`74.8%`)** of catalogue dishes across portion/style variants. Owner confirms stock licensing provenance (e.g., Pexels); per-file source URLs/receipts were not recoverable locally. Photos never imply verified ingredients or allergen safety. All 37 raw JPGs (`97.15 MB`) remain excluded and git-ignored.
+- **Known limitations:** 5 dev-only `npm audit` advisories (`vitest`/`@vitest/mocker`/`tinypool`, `jsdom`/`parse5`), **0 production vulnerabilities** (`npm audit --omit=dev`). Voice input supports speech-to-text only (`en-IN`/`hi-IN`), **not** speech output (TTS). Group ordering provides single-restaurant planning within one account, **not** shared-link multi-user collaboration, invitations, or payment splitting. Free-tier hosting (Render) sleeps when idle and cannot guarantee uninterrupted availability or unbroken long-lived SSE connections. Recorded 40-intent benchmark (`39/40`, `97.5%`) retains documented limitations (Intent 5 dataset gap, empty assistant previews on 20/26/29, no dedicated quantity-confirmation assertion, all 36 MCP calls were `search_restaurants`).
 
 ## 12. Explicitly Deferred / Out of Scope
 
 - Redis, Celery, Kubernetes, microservices, vector databases.
-- Group ordering and weather integration (deferred unless all M1–M6 + core polish are complete).
+- Weather-based suggestions (intentionally skipped).
+- Multi-user shared-link group collaboration, invitations, payment splitting, and voice/speech output (TTS).
 - Live payment gateway integration (simulated checkout only).
+
+## 13. Production Deployment
+
+- **Frontend (Vercel):** `https://twiggy-genie-weld-omega.vercel.app`
+- **Backend (Render):** `https://twiggy-genie-api-u6mp.onrender.com`
+- **Remote MCP:** `https://twiggy-genie-api-u6mp.onrender.com/mcp`
+- **Eval Token (`POST`):** `https://twiggy-genie-api-u6mp.onrender.com/api/eval/token`
+- **Health:** `https://twiggy-genie-api-u6mp.onrender.com/health`
+- **Public Repo:** `https://github.com/Divyanshuraj2350/twiggy-genie`

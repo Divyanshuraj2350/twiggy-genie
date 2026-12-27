@@ -1,11 +1,19 @@
 # PROJECT_CHECKPOINT.md
 
-Last updated: `2026-12-27` (Phase 8.1 complete & committed at `caac8ef` — active: Phase 8.2 GitHub publication preparation)
+Last updated: `2026-12-27` (Phase 8.7 final documentation & submission readiness complete — Phase 8.8 final submission pending)
 
 ## Current Status
 
-- **Active Phase:** **Phase 8.2 — GitHub publication preparation** (weather bonus intentionally skipped).
-- **Repository:** Local git repo on branch `main`, HEAD commit `caac8ef` (`feat: harden production security and prepare deployment configuration`). Working tree clean prior to this checkpoint reconciliation; no remote configured.
+- **Active Phase:** **Phase 8.7 complete** → **Phase 8.8: Final competition submission pending** (deadline: 27 Dec 2026, 11:59 PM IST).
+- **Repositories:**
+  - Original development (`~/twiggy-genie`): branch `main`, HEAD **`1bb1918`** (`feat: restore food photography with resilient image fallbacks`).
+  - Sanitized public release (`~/twiggy-genie-public` → `https://github.com/Divyanshuraj2350/twiggy-genie.git`): branch `main`, HEAD **`586aa34`** (`feat: restore food photography with resilient image fallbacks`).
+- **Production URLs:**
+  - App: `https://twiggy-genie-weld-omega.vercel.app`
+  - Backend: `https://twiggy-genie-api-u6mp.onrender.com`
+  - Remote MCP: `https://twiggy-genie-api-u6mp.onrender.com/mcp`
+  - Eval Token (`POST`): `https://twiggy-genie-api-u6mp.onrender.com/api/eval/token`
+  - Health: `https://twiggy-genie-api-u6mp.onrender.com/health`
 - **Environment verified:**
   - Python `3.12.13` venv at `.venv`; Node `v25.5.0`, npm `11.8.0`
   - Separate Neon PostgreSQL production and testing branches migrated to `0002_genie_conversations`
@@ -170,19 +178,28 @@ Last updated: `2026-12-27` (Phase 8.1 complete & committed at `caac8ef` — acti
 - [x] Phase 7.6.3: Conversational group ordering (`65592ad`)
 - [x] Phase 7.6.4: Weather-based suggestions *(intentionally skipped)*
 - [x] Phase 8.1: Production readiness, rate limiting & security audit (`caac8ef` — `54` backend tests, `22` frontend tests passed)
-- [ ] Phase 8.2: GitHub publication preparation *(active — dataset redistribution permission unresolved)*
-- [ ] Phase 8.3: Render/Vercel deployment and final live verification
+- [x] Phase 8.2–8.6: Public repo release, Render/Vercel deployment, manual smoke verification & media restoration (orig `1bb1918`, public `586aa34`)
+- [x] Phase 8.7: Final documentation & submission readiness *(uncommitted, ready to commit & push)*
+- [ ] Phase 8.8: Final competition submission *(pending — deadline 27 Dec 2026, 11:59 PM IST)*
+
+## Production Verification (Developer Manual Smoke Checks)
+
+- `POST /api/eval/token` returned `HTTP 200`; official remote MCP client (`mcp==2.4.1`) initialized cleanly; all `13` tools discovered.
+- Production restaurant search and authenticated cart passed; missing `confirmation_id` rejected by MCP tool schema.
+- Browser signup/login, profile updates, Explore Food, cart, preview, explicit confirmation, and order placement worked; preference memory reflected the placed order.
+- Evaluation Center rendered recorded results; multi-constraint Genie request returned valid recommendations; Safety Passport displayed passed catalogue-based checks.
+- Prompt injection request rejected with **zero tool calls**, cart remained empty, and no additional order appeared. *(Minor grounding issue recorded: rejection text mentioned `tree_nut` although visible profile showed only `peanut` exclusion.)*
+- Previously placed `₹272` order reached `DELIVERED`. *(Continuous real-time SSE transitions were not manually observed end-to-end.)*
 
 ## Known Limitations & Open Items
 
-1. **Dataset redistribution blocker (unresolved):** `data/twiggy_genie_v1/README.md` contains no explicit redistribution license; confirm competition redistribution terms before publishing the repository publicly.
-2. **Unverified representative images:** 30 optimized WebPs and 7 originals remain outside `public/` in git-ignored `frontend/raw-assets/` until reuse licenses are verified.
-3. **Single-instance rate limiting:** In-memory rate-limit/concurrency state resets on restart and is not shared across multiple replicas.
-4. **Browser E2E & screenshots:** Automated Vitest + backend SSE tests passed; live interactive browser screenshots were captured only for Phase 7.5 desktop/mobile Evaluation Center.
-5. **JWT storage trade-off:** Bearer JWT is stored in `localStorage` for SPA persistence (mitigated by strict text rendering, zero `dangerouslySetInnerHTML`).
-6. **Human-consent boundary:** Application-level interaction gates are not cryptographic proof of independent human consent.
-7. **Deployment:** Configure `MCP_ALLOWED_HOSTS`, `MCP_ALLOWED_ORIGINS`, `GENIE_MCP_URL`, `FRONTEND_ORIGINS`, `TRUST_PROXY_HEADERS`, and `VITE_API_BASE_URL` on Render/Vercel.
+1. **Minor grounding issue:** Prompt-injection rejection text mentioned `tree_nut` when visible profile showed only `peanut` exclusion (no unsafe tool call or order occurred).
+2. **Dataset excluded from public repo:** `data/twiggy_genie_v1/` is excluded from `~/twiggy-genie-public`; official download link documented in `README.md`.
+3. **Media provenance:** 30 optimized WebPs (`1.77 MB`) + 30 original SVG fallbacks (`72.9 KB`) + neutral `<Utensils />` fallback (`74.8%` catalogue coverage). Owner confirms licensed stock provenance (e.g., Pexels); per-file source URLs/receipts were not recoverable locally. 37 raw JPGs (`97.15 MB`) remain excluded.
+4. **Scope boundaries:** Voice input only (no speech output/TTS); group order planning only (no shared-link collaboration/invitations/payment splitting); weather bonus intentionally skipped.
+5. **Free-tier hosting & rate limiting:** Render free tier sleeps when idle (cold starts, interrupted SSE streams); in-memory rate-limit state resets on restart and is single-instance.
+6. **JWT & consent boundaries:** Bearer JWT in `localStorage` (mitigated by strict text rendering, zero `dangerouslySetInnerHTML`); application-level confirmation gates are not cryptographic proof of independent human consent.
 
 ## Exact Next Step
 
-Proceed with **Phase 8.2 — GitHub publication preparation** (resolve/document `data/twiggy_genie_v1/` redistribution permission, prepare final README/release docs, then proceed to Render/Vercel deployment and live verification).
+Commit and push final Phase 8.7 docs, then complete **Phase 8.8 — Final competition submission** with the live URLs and public GitHub repo before **27 Dec 2026, 11:59 PM IST**.
