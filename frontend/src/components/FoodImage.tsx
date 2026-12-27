@@ -7,7 +7,7 @@ interface FoodImageProps {
   vegType?: string | null;
   jainFriendly?: boolean;
   className?: string;
-  /** Compact thumbnail mode hides the small "Representative" badge overlay. */
+  /** Compact thumbnail mode hides the small badge overlay. */
   thumbnail?: boolean;
 }
 
@@ -18,10 +18,10 @@ export const FoodImage: React.FC<FoodImageProps> = ({
   className = 'h-28 w-full',
   thumbnail = false,
 }) => {
-  const [failed, setFailed] = useState(false);
+  const [stage, setStage] = useState<'photo' | 'illustration' | 'icon'>('photo');
   const match = getFoodImage(dishName, vegType, jainFriendly);
 
-  if (!match || failed) {
+  if (!match || stage === 'icon') {
     return (
       <div
         role="img"
@@ -33,19 +33,22 @@ export const FoodImage: React.FC<FoodImageProps> = ({
     );
   }
 
+  const isIllustration = stage === 'illustration';
+  const currentSrc = isIllustration ? match.fallbackSrc : match.src;
+
   return (
     <div className={`relative overflow-hidden rounded-lg bg-neutral-100 ${className}`}>
       <img
-        src={match.src}
+        src={currentSrc}
         alt={match.alt}
         loading="lazy"
         decoding="async"
-        onError={() => setFailed(true)}
+        onError={() => setStage((prev) => (prev === 'photo' ? 'illustration' : 'icon'))}
         className="h-full w-full object-cover"
       />
       {!thumbnail && (
         <span className="pointer-events-none absolute bottom-1.5 right-1.5 rounded bg-black/55 px-1.5 py-0.5 text-[9px] font-medium text-white">
-          Dish illustration
+          {isIllustration ? 'Dish illustration' : 'Representative photo'}
         </span>
       )}
     </div>

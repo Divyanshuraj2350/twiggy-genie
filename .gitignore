@@ -27,8 +27,9 @@ dist/
 coverage/
 *.tsbuildinfo
 frontend/raw-assets/
-# Unverified food photography kept locally until reuse licenses are confirmed
+# Track only approved optimized WebP photos and original SVG fallbacks
 frontend/public/images/optimized/*
+!frontend/public/images/optimized/*.webp
 !frontend/public/images/optimized/*.svg
 
 # Operating system

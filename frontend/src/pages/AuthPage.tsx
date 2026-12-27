@@ -7,17 +7,17 @@ import { ALLERGENS, ALLERGEN_DISCLAIMER, CITIES, DIETS } from '../lib/constants'
 import type { CanonicalAllergen, Diet } from '../types/api';
 
 const HERO_IMAGES = [
-  '/images/optimized/dosa.svg',
-  '/images/optimized/veg-biryani.svg',
-  '/images/optimized/paneer-curry.svg',
-  '/images/optimized/veg-thali.svg',
+  { src: '/images/optimized/dosa.webp', fallback: '/images/optimized/dosa.svg' },
+  { src: '/images/optimized/veg-biryani.webp', fallback: '/images/optimized/veg-biryani.svg' },
+  { src: '/images/optimized/paneer-curry.webp', fallback: '/images/optimized/paneer-curry.svg' },
+  { src: '/images/optimized/veg-thali.webp', fallback: '/images/optimized/veg-thali.svg' },
 ] as const;
 
 export const AuthPage: React.FC = () => {
   const { login, signup } = useAuth();
   const navigate = useNavigate();
 
-  const [failedHero, setFailedHero] = useState<Record<string, boolean>>({});
+  const [heroStage, setHeroStage] = useState<Record<string, 'photo' | 'illustration' | 'gradient'>>({});
   const [mode, setMode] = useState<'login' | 'signup'>('login');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -70,22 +70,29 @@ export const AuthPage: React.FC = () => {
     <div className="flex min-h-screen bg-[#F7F7F5]">
       {/* Desktop Left Branded Panel */}
       <section className="relative hidden w-[48%] flex-col justify-between overflow-hidden bg-neutral-900 p-10 text-white lg:flex">
-        <div className="absolute inset-0 grid grid-cols-2 grid-rows-2 opacity-60" aria-hidden="true">
-          {HERO_IMAGES.map((src) =>
-            failedHero[src] ? (
-              <div key={src} className="h-full w-full bg-gradient-to-br from-orange-950/70 to-neutral-900" />
-            ) : (
+        <div className="absolute inset-0 grid grid-cols-2 grid-rows-2 opacity-40" aria-hidden="true">
+          {HERO_IMAGES.map(({ src, fallback }) => {
+            const st = heroStage[src] ?? 'photo';
+            if (st === 'gradient') {
+              return <div key={src} className="h-full w-full bg-gradient-to-br from-orange-950/70 to-neutral-900" />;
+            }
+            return (
               <img
                 key={src}
-                src={src}
+                src={st === 'illustration' ? fallback : src}
                 alt=""
                 loading="eager"
                 decoding="async"
-                onError={() => setFailedHero((prev) => ({ ...prev, [src]: true }))}
+                onError={() =>
+                  setHeroStage((prev) => ({
+                    ...prev,
+                    [src]: st === 'photo' ? 'illustration' : 'gradient',
+                  }))
+                }
                 className="h-full w-full object-cover"
               />
-            ),
-          )}
+            );
+          })}
         </div>
         <div className="absolute inset-0 bg-neutral-950/65" aria-hidden="true" />
 
@@ -145,7 +152,7 @@ export const AuthPage: React.FC = () => {
         </div>
 
         <p className="relative z-10 text-[11px] text-neutral-400">
-          Original dish illustrations shown for visual context. {ALLERGEN_DISCLAIMER}
+          Representative food photography shown for illustration — does not verify ingredients or allergen safety. {ALLERGEN_DISCLAIMER}
         </p>
       </section>
 

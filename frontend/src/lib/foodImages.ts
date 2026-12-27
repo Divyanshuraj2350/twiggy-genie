@@ -1,5 +1,6 @@
 export interface FoodImageMatch {
   src: string;
+  fallbackSrc: string;
   alt: string;
   isRepresentative: true;
 }
@@ -13,7 +14,8 @@ interface ImageRule {
   /** Substring patterns that must NOT appear in the dish name. */
   excludeTerms?: readonly string[];
   /**
- * Local original vector SVG dish illustrations served from frontend/public/images/optimized/.
+ * Local optimized WebP photographs served from frontend/public/images/optimized/
+ * (with matching original .svg illustrations as automatic secondary fallbacks).
  */
   src: string;
   /** Clear representative alt text label. */
@@ -32,7 +34,7 @@ const IMAGE_RULES: readonly ImageRule[] = [
     id: 'paneer-biryani',
     exactNames: ['paneer biryani'],
     allowedVegTypes: ['veg'],
-    src: `${BASE_PATH}/paneer-biryani.svg`,
+    src: `${BASE_PATH}/paneer-biryani.webp`,
     label: 'Representative photo of paneer biryani',
   },
   {
@@ -40,7 +42,7 @@ const IMAGE_RULES: readonly ImageRule[] = [
     exactNames: ['veg dum biryani', 'veg biryani', 'vegetable biryani'],
     allowedVegTypes: ['veg'],
     excludeTerms: ['chicken', 'mutton', 'egg', 'paneer', 'fish', 'prawn'],
-    src: `${BASE_PATH}/veg-biryani.svg`,
+    src: `${BASE_PATH}/veg-biryani.webp`,
     label: 'Representative photo of vegetable dum biryani',
   },
   {
@@ -48,7 +50,7 @@ const IMAGE_RULES: readonly ImageRule[] = [
     exactNames: ['hyderabadi chicken biryani', 'chicken biryani'],
     allowedVegTypes: ['nonveg'],
     excludeTerms: ['veg', 'paneer', 'egg', 'mutton'],
-    src: `${BASE_PATH}/chicken-biryani.svg`,
+    src: `${BASE_PATH}/chicken-biryani.webp`,
     label: 'Representative photo of chicken biryani',
   },
   {
@@ -56,7 +58,7 @@ const IMAGE_RULES: readonly ImageRule[] = [
     exactNames: ['butter chicken', 'chettinad chicken'],
     allowedVegTypes: ['nonveg'],
     excludeTerms: ['veg', 'paneer', 'egg'],
-    src: `${BASE_PATH}/chicken-curry.svg`,
+    src: `${BASE_PATH}/chicken-curry.webp`,
     label: 'Representative photo of chicken curry',
   },
   {
@@ -64,7 +66,7 @@ const IMAGE_RULES: readonly ImageRule[] = [
     exactNames: ['chicken kathi roll'],
     allowedVegTypes: ['nonveg'],
     excludeTerms: ['veg', 'paneer', 'egg'],
-    src: `${BASE_PATH}/chicken-kathi-roll.svg`,
+    src: `${BASE_PATH}/chicken-kathi-roll.webp`,
     label: 'Representative photo of chicken kathi roll',
   },
   {
@@ -72,21 +74,21 @@ const IMAGE_RULES: readonly ImageRule[] = [
     exactNames: ['paneer butter masala', 'kadai paneer'],
     allowedVegTypes: ['veg'],
     excludeTerms: ['chicken', 'mutton', 'egg', 'biryani'],
-    src: `${BASE_PATH}/paneer-curry.svg`,
+    src: `${BASE_PATH}/paneer-curry.webp`,
     label: 'Representative photo of paneer curry',
   },
   {
     id: 'dal-makhani',
     exactNames: ['dal makhani'],
     allowedVegTypes: ['veg'],
-    src: `${BASE_PATH}/dal-makhani.svg`,
+    src: `${BASE_PATH}/dal-makhani.webp`,
     label: 'Representative photo of dal makhani',
   },
   {
     id: 'chole-bhature',
     exactNames: ['chole bhature'],
     allowedVegTypes: ['veg'],
-    src: `${BASE_PATH}/chole-bhature.svg`,
+    src: `${BASE_PATH}/chole-bhature.webp`,
     label: 'Representative photo of chole bhature',
   },
   {
@@ -94,14 +96,14 @@ const IMAGE_RULES: readonly ImageRule[] = [
     exactNames: ['mysore masala dosa', 'masala dosa'],
     allowedVegTypes: ['veg'],
     excludeTerms: ['chicken', 'egg', 'mutton'],
-    src: `${BASE_PATH}/dosa.svg`,
+    src: `${BASE_PATH}/dosa.webp`,
     label: 'Representative photo of masala dosa',
   },
   {
     id: 'idli-sambar',
     exactNames: ['idli sambar'],
     allowedVegTypes: ['veg'],
-    src: `${BASE_PATH}/idli-sambar.svg`,
+    src: `${BASE_PATH}/idli-sambar.webp`,
     label: 'Representative photo of idli sambar',
   },
   {
@@ -109,14 +111,14 @@ const IMAGE_RULES: readonly ImageRule[] = [
     exactNames: ['medu vada'],
     allowedVegTypes: ['veg'],
     excludeTerms: ['pav'],
-    src: `${BASE_PATH}/medu-vada.svg`,
+    src: `${BASE_PATH}/medu-vada.webp`,
     label: 'Representative photo of medu vada',
   },
   {
     id: 'pav-bhaji',
     exactNames: ['pav bhaji'],
     allowedVegTypes: ['veg'],
-    src: `${BASE_PATH}/pav-bhaji.svg`,
+    src: `${BASE_PATH}/pav-bhaji.webp`,
     label: 'Representative photo of pav bhaji',
   },
   {
@@ -124,7 +126,7 @@ const IMAGE_RULES: readonly ImageRule[] = [
     exactNames: ['veg hakka noodles'],
     allowedVegTypes: ['veg'],
     excludeTerms: ['chicken', 'egg', 'prawn', 'shrimp'],
-    src: `${BASE_PATH}/veg-noodles.svg`,
+    src: `${BASE_PATH}/veg-noodles.webp`,
     label: 'Representative photo of veg hakka noodles',
   },
   {
@@ -132,14 +134,14 @@ const IMAGE_RULES: readonly ImageRule[] = [
     exactNames: ['schezwan fried rice'],
     allowedVegTypes: ['veg'],
     excludeTerms: ['chicken', 'egg', 'prawn', 'shrimp'],
-    src: `${BASE_PATH}/fried-rice.svg`,
+    src: `${BASE_PATH}/fried-rice.webp`,
     label: 'Representative photo of schezwan fried rice',
   },
   {
     id: 'gulab-jamun',
     exactNames: ['gulab jamun'],
     allowedVegTypes: ['veg'],
-    src: `${BASE_PATH}/gulab-jamun.svg`,
+    src: `${BASE_PATH}/gulab-jamun.webp`,
     label: 'Representative photo of gulab jamun',
   },
   {
@@ -147,7 +149,7 @@ const IMAGE_RULES: readonly ImageRule[] = [
     exactNames: ['crab masala'],
     allowedVegTypes: ['nonveg'],
     excludeTerms: ['veg', 'paneer'],
-    src: `${BASE_PATH}/crab-masala.svg`,
+    src: `${BASE_PATH}/crab-masala.webp`,
     label: 'Representative photo of crab masala',
   },
   {
@@ -155,7 +157,7 @@ const IMAGE_RULES: readonly ImageRule[] = [
     exactNames: ['fish fry'],
     allowedVegTypes: ['nonveg'],
     excludeTerms: ['veg', 'paneer'],
-    src: `${BASE_PATH}/fish-fry.svg`,
+    src: `${BASE_PATH}/fish-fry.webp`,
     label: 'Representative photo of fish fry',
   },
   {
@@ -163,7 +165,7 @@ const IMAGE_RULES: readonly ImageRule[] = [
     exactNames: ['prawn curry'],
     allowedVegTypes: ['nonveg'],
     excludeTerms: ['veg', 'paneer'],
-    src: `${BASE_PATH}/prawn-curry.svg`,
+    src: `${BASE_PATH}/prawn-curry.webp`,
     label: 'Representative photo of prawn curry',
   },
   {
@@ -171,7 +173,7 @@ const IMAGE_RULES: readonly ImageRule[] = [
     exactNames: ['grilled chicken bowl'],
     allowedVegTypes: ['nonveg'],
     excludeTerms: ['veg', 'paneer'],
-    src: `${BASE_PATH}/grilled-chicken-bowl.svg`,
+    src: `${BASE_PATH}/grilled-chicken-bowl.webp`,
     label: 'Representative photo of grilled chicken bowl',
   },
   {
@@ -179,14 +181,14 @@ const IMAGE_RULES: readonly ImageRule[] = [
     exactNames: ['veg thali (coastal)', 'veg thali'],
     allowedVegTypes: ['veg'],
     excludeTerms: ['chicken', 'mutton', 'fish', 'prawn', 'nonveg'],
-    src: `${BASE_PATH}/veg-thali.svg`,
+    src: `${BASE_PATH}/veg-thali.webp`,
     label: 'Representative photo of vegetarian thali',
   },
   {
     id: 'millet-khichdi',
     exactNames: ['millet khichdi'],
     allowedVegTypes: ['veg'],
-    src: `${BASE_PATH}/millet-khichdi.svg`,
+    src: `${BASE_PATH}/millet-khichdi.webp`,
     label: 'Representative photo of millet khichdi',
   },
   {
@@ -194,21 +196,21 @@ const IMAGE_RULES: readonly ImageRule[] = [
     exactNames: ['paneer tikka salad'],
     allowedVegTypes: ['veg'],
     excludeTerms: ['chicken', 'egg', 'mutton'],
-    src: `${BASE_PATH}/paneer-tikka-salad.svg`,
+    src: `${BASE_PATH}/paneer-tikka-salad.webp`,
     label: 'Representative photo of paneer tikka salad',
   },
   {
     id: 'sprouts-chaat',
     exactNames: ['sprouts chaat'],
     allowedVegTypes: ['veg'],
-    src: `${BASE_PATH}/sprouts-chaat.svg`,
+    src: `${BASE_PATH}/sprouts-chaat.webp`,
     label: 'Representative photo of sprouts chaat',
   },
   {
     id: 'quinoa-salad',
     exactNames: ['quinoa salad'],
     allowedVegTypes: ['veg'],
-    src: `${BASE_PATH}/quinoa-salad.svg`,
+    src: `${BASE_PATH}/quinoa-salad.webp`,
     label: 'Representative photo of quinoa salad',
   },
   {
@@ -216,7 +218,7 @@ const IMAGE_RULES: readonly ImageRule[] = [
     exactNames: ['egg biryani'],
     allowedVegTypes: ['egg'],
     excludeTerms: ['chicken', 'mutton', 'paneer'],
-    src: `${BASE_PATH}/egg-biryani.svg`,
+    src: `${BASE_PATH}/egg-biryani.webp`,
     label: 'Representative photo of egg biryani',
   },
   {
@@ -224,21 +226,21 @@ const IMAGE_RULES: readonly ImageRule[] = [
     exactNames: ['mutton biryani'],
     allowedVegTypes: ['nonveg'],
     excludeTerms: ['veg', 'paneer', 'egg', 'chicken'],
-    src: `${BASE_PATH}/mutton-biryani.svg`,
+    src: `${BASE_PATH}/mutton-biryani.webp`,
     label: 'Representative photo of mutton biryani',
   },
   {
     id: 'rasmalai',
     exactNames: ['rasmalai'],
     allowedVegTypes: ['veg'],
-    src: `${BASE_PATH}/rasmalai.svg`,
+    src: `${BASE_PATH}/rasmalai.webp`,
     label: 'Representative photo of rasmalai',
   },
   {
     id: 'rava-upma',
     exactNames: ['rava upma'],
     allowedVegTypes: ['veg'],
-    src: `${BASE_PATH}/rava-upma.svg`,
+    src: `${BASE_PATH}/rava-upma.webp`,
     label: 'Representative photo of rava upma',
   },
   {
@@ -246,14 +248,14 @@ const IMAGE_RULES: readonly ImageRule[] = [
     exactNames: ['veg manchurian'],
     allowedVegTypes: ['veg'],
     excludeTerms: ['chicken', 'egg', 'prawn'],
-    src: `${BASE_PATH}/veg-manchurian.svg`,
+    src: `${BASE_PATH}/veg-manchurian.webp`,
     label: 'Representative photo of veg manchurian',
   },
   {
     id: 'bhel-puri',
     exactNames: ['bhel puri'],
     allowedVegTypes: ['veg'],
-    src: `${BASE_PATH}/bhel-puri.svg`,
+    src: `${BASE_PATH}/bhel-puri.webp`,
     label: 'Representative photo of bhel puri',
   },
 ];
@@ -296,6 +298,7 @@ export function getFoodImage(
     }
     return {
       src: rule.src,
+      fallbackSrc: rule.src.replace(/\.webp$/, '.svg'),
       alt: rule.label,
       isRepresentative: true,
     };

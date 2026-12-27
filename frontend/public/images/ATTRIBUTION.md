@@ -1,14 +1,21 @@
 # Visual Asset Attribution & Licensing
 
-## Active Production Assets (30 Original Vector Illustrations)
+## 1. Primary Representative Food Photography (30 Optimized WebP Files — `1.77 MB` total)
 
-All 30 dish illustrations served from `frontend/public/images/optimized/*.svg` (**72.9 KB total**, ~2.4 KB average, `640×400` SVG) are **original vector illustrations created specifically for Twiggy Genie** (zero third-party photography, zero external URLs at runtime).
+Served locally from `frontend/public/images/optimized/*.webp` (no external image URLs at runtime). Covers **`2,243 / 3,000` (`74.8%`)** of catalogue dishes across portion/style variants (`Regular`, `Large`, `Special`, `Half`, `Combo`).
+
+- **Declared Source / License:** Repository owner confirms these photographs were obtained from licensed stock photography distributors (such as Pexels) that permit reuse.
+- **Documentation Limitation:** Individual per-file source URLs, photographer names, and downloadable license receipts were not retained locally inside the original JPG headers/folder. Automated metadata scan detected generic metadata/copyright markers in 20 of 37 raw JPGs without recoverable per-photo URLs. No source URLs or author credits have been fabricated.
+- **Safety Disclaimer:** All photographs are **representative visuals only** and do **not** verify actual restaurant dishes, ingredients, or allergen safety. Diet/jain/egg/nonveg separation is enforced deterministically in `frontend/src/lib/foodImages.ts`.
+
+## 2. Secondary Fallback Illustrations (30 Original SVG Files — `72.9 KB` total)
+
+Served locally from `frontend/public/images/optimized/*.svg` (`640×400`).
 
 - **Author:** Twiggy Genie project contributors
-- **Source:** Original inline-generated SVG artwork (project repository)
-- **License:** Project license (MIT / safe for public redistribution & Vercel hosting)
-- **Files:** `paneer-biryani.svg`, `veg-biryani.svg`, `chicken-biryani.svg`, `egg-biryani.svg`, `mutton-biryani.svg`, `paneer-curry.svg`, `chicken-curry.svg`, `dal-makhani.svg`, `crab-masala.svg`, `prawn-curry.svg`, `dosa.svg`, `idli-sambar.svg`, `medu-vada.svg`, `rava-upma.svg`, `chole-bhature.svg`, `pav-bhaji.svg`, `bhel-puri.svg`, `sprouts-chaat.svg`, `veg-thali.svg`, `millet-khichdi.svg`, `paneer-tikka-salad.svg`, `quinoa-salad.svg`, `grilled-chicken-bowl.svg`, `veg-noodles.svg`, `fried-rice.svg`, `veg-manchurian.svg`, `fish-fry.svg`, `chicken-kathi-roll.svg`, `gulab-jamun.svg`, `rasmalai.svg`.
+- **License:** Project license (original artwork; zero third-party assets)
+- **Fallback Chain:** Representative `.webp` photo → original `.svg` illustration → neutral `<Utensils />` icon (zero broken image icons).
 
-## Excluded Third-Party Photographs (Unverified — Not Tracked or Deployed)
+## 3. Excluded Originals (`frontend/raw-assets/`)
 
-The 37 original downloaded JPG files (`frontend/raw-assets/food/`) and their 30 previous WebP derivatives (`frontend/raw-assets/optimized/`) remain **git-ignored and excluded** from both the public repository and production build because source URLs, photographer credits, and redistribution licenses could not be verified.
+The 37 original high-resolution JPGs (`97.15 MB`) in `frontend/raw-assets/food/` and the duplicate staging copy in `frontend/raw-assets/optimized/` remain **git-ignored** and excluded from both the public repository and production build.
